@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" class="t-forest">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enchanted Forest Wanderer, a project by Daniel Bonardi</title>
+<meta name="description" content="Enchanted Forest Wanderer, a night-time exploration game in C++ and Vulkan. Daniel Bonardi wrote grass and water shaders and gameplay code.">
+<meta property="og:title" content="Enchanted Forest Wanderer, a project by Daniel Bonardi">
+<meta property="og:description" content="Enchanted Forest Wanderer, a night-time exploration game in C++ and Vulkan. Daniel Bonardi wrote grass and water shaders and gameplay code.">
+<meta property="og:image" content="https://steveordan.github.io/img/share-forest-forest.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/gabarito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#top">Skip to the content</a>
+<header class="wrap nav">
+  <a class="home" href="index.html">Daniel Bonardi</a>
+  <div><nav aria-label="Main" style="display:contents"><a href="index.html#projects">All projects</a><a href="index.html#about">About</a></nav><a href="Daniel_Bonardi_CV.pdf">CV</a><a href="https://github.com/SteveOrDan">GitHub</a></div>
+</header>
+<main id="top">
+<div class="wrap intro">
+  <div><h1>Enchanted Forest Wanderer</h1><p class="lead">You are lost in a forest at night. Water the glowing plants to light your way, eat mushrooms to shrink, and do favors for the animals until the cave opens.</p><div class="buttons"><a class="button main" href="https://github.com/FrancescoTorella/EnchantedForestWanderer">See the source</a></div></div>
+  <dl class="facts"><div><dt>My role</dt><dd>Shaders and gameplay code</dd></div><div><dt>Team</dt><dd>3 developers</dd></div><div><dt>When</dt><dd>March to June 2026, Computer Graphics course, Politecnico di Milano</dd></div><div><dt>Made with</dt><dd>C++, Vulkan, GLSL</dd></div></dl>
+</div>
+<div class="wrap"><div class="cover" style="view-transition-name:shot-forest"><img src="img/forest-forest.webp" width="1600" height="855" alt="The forest at night, with plants that light up the grass around them"></div></div>
+<section class="wrap part">
+  <div class="words"><h2>Grass that moves with the wind</h2><p>Every blade bends in the vertex shader. Two sine waves with different speeds make the wind less regular, and the position in the world shifts them so that no two patches move together. The base stays still and the tip moves the most.</p><p>The color comes from a map of the forest, so the grass goes from pink to yellow to blue as you walk from one biome to the next.</p><p><a href="https://github.com/FrancescoTorella/EnchantedForestWanderer/blob/main/source/shaders/grass.vert">Read grass.vert</a></p></div>
+  <div class="stack"><div class="frame"><img src="img/forest-plants.webp" width="1600" height="855" alt="Glowing plants lighting up tall orange and yellow grass" loading=lazy></div><pre><code><span class="l" style="--i:4ch"><span class="c">//phase depends on the world position so that each grass filament oscilates differently</span></span><span class="l" style="--i:4ch"><span class="k">float</span> windSpeed = <span class="s">2.0</span>;</span><span class="l" style="--i:4ch"><span class="k">float</span> phase = baseWorldPos.x * <span class="s">0.5</span> + baseWorldPos.z * <span class="s">0.5</span>;</span><span class="l" style="--i:4ch"><span class="k">float</span> windTime = oubo.color.a * windSpeed;</span><span class="l" style="--i:4ch"></span><span class="l" style="--i:4ch"><span class="c">// Combine two sine waves for slightly more unpredictable wind</span></span><span class="l" style="--i:4ch"><span class="k">float</span> sway = (sin(windTime + phase) + sin(windTime * <span class="s">0.7</span> + phase * <span class="s">1.5</span>)) * <span class="s">0.5</span>;</span><span class="l" style="--i:4ch"></span><span class="l" style="--i:4ch"><span class="c">// Scale sway with bladeT (0=base, 1=tip): base vertices are always still, tip vertices sway at full strength</span></span><span class="l" style="--i:4ch">sway *= <span class="s">0.1</span> * bladeT * bladeT;</span><span class="l" style="--i:4ch"></span><span class="l" style="--i:4ch">pos.x += sway;</span><span class="l" style="--i:4ch">pos.z += sway * <span class="s">0.5</span>;</span></code></pre></div>
+</section>
+<section class="wrap part flip">
+  <div class="words"><h2>Water, inventory and effects</h2><p>I adapted a toon water shader made for Godot to our Vulkan renderer. When the camera goes under the surface, the light turns blue.</p><p>I also programmed what you carry and what it does to you: picking things up, an inventory drawn as text on screen, and effects that wear off after some time.</p><p>Then I added jumping. The commit message says "just because".</p></div>
+  <div class="stack"><div class="frame"><img src="img/forest-unicorn.webp" width="1600" height="855" alt="The unicorn in a clearing, with the inventory in the corner" loading=lazy></div></div>
+</section>
+<section class="wrap credits"><p>Made with Francesco Torella and Marco Caramazza. Screenshots by Marco Caramazza.</p></section>
+<a class="next t-codex" href="codex-naturalis.html"><span class="wrap"><span>Next project<strong>Codex Naturalis</strong></span><svg class="sign" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M8.0 24.0L92.0 24.0L92.0 76.0L8.0 76.0L8.0 24.0"/></svg></span></a>
+</main>
+<footer class="contact"><div class="wrap"><span>Daniel Bonardi, Milan</span><a href="mailto:daniel.bonardi@mail.polimi.it">daniel.bonardi@mail.polimi.it</a><a href="https://github.com/SteveOrDan">GitHub</a><a href="https://www.linkedin.com/in/daniel-bonardi-dev/">LinkedIn</a></div></footer>
+</body>
+</html>

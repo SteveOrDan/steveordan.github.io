@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" class="t-hivemind">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hivemind, a project by Daniel Bonardi</title>
+<meta name="description" content="Hivemind, an online co-op bee colony game. Daniel Bonardi built the hive editor, the merging and the online sessions.">
+<meta property="og:title" content="Hivemind, a project by Daniel Bonardi">
+<meta property="og:description" content="Hivemind, an online co-op bee colony game. Daniel Bonardi built the hive editor, the merging and the online sessions.">
+<meta property="og:image" content="https://steveordan.github.io/img/share-hivemind-merge.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/gabarito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="hive.js"></script>
+</head>
+<body>
+<a class="skip" href="#top">Skip to the content</a>
+<header class="wrap nav">
+  <a class="home" href="index.html">Daniel Bonardi</a>
+  <div><nav aria-label="Main" style="display:contents"><a href="index.html#projects">All projects</a><a href="index.html#about">About</a></nav><a href="Daniel_Bonardi_CV.pdf">CV</a><a href="https://github.com/SteveOrDan">GitHub</a></div>
+</header>
+<main id="top">
+<div class="wrap intro">
+  <div><h1>Hivemind</h1><p class="lead">You look after a colony of bees inside a hollow tree: you build their home hexagon by hexagon, breed new generations, and merge your hive with those of your friends.</p><div class="buttons"><a class="button main" href="https://potasteve.itch.io/hivemind">Play in your browser</a><a class="button" href="https://www.youtube.com/watch?v=gJXYA_IkmYQ">Watch the trailer</a><a class="button" href="https://github.com/SteveOrDan/steveordan.github.io/blob/main/code/CellEditModeManager.cs">Read the editor code</a></div></div>
+  <dl class="facts"><div><dt>My role</dt><dd>Gameplay and network programmer</dd></div><div><dt>Team</dt><dd>3 developers and 2 artists</dd></div><div><dt>When</dt><dd>March to July 2026, Online Game Design course, Università degli Studi di Milano</dd></div><div><dt>Made with</dt><dd>Unity, C#, Netcode for GameObjects, Unity Relay and Authentication</dd></div><div><dt>Award</dt><dd><a href="https://lastatalenews.unimi.it/new-game-design-2026-premiati-inventori-videogiochi-statale-politecnico">First place</a>, multiplayer category, New Game Designer 2026, judged by 21 professionals from 12 companies</dd></div></dl>
+</div>
+<div class="wrap"><div class="cover" style="view-transition-name:shot-hivemind"><img src="img/hivemind-merge.webp" width="1600" height="836" alt="A merged hive: green and yellow rooms full of bees"></div></div>
+<section class="wrap part">
+  <div class="words"><h2>A hive editor several people use at once</h2><p>Players add, delete and paint cells directly on the hive. Nothing changes until they confirm, so every player has their own list of pending edits, and everyone else sees it as a preview.</p><p>The server decides who gets a cell. If two players paint the same one, the first request wins and the second is ignored. A player who opens the editor late receives a snapshot of all pending edits, so their view is up to date.</p><p>Confirming turns new cells into a room. If deleting cells cuts a room into pieces, a flood fill finds them and each piece becomes a room of its own.</p></div>
+  <div class="stack"><div class="frame"><img src="img/hivemind-editing.webp" width="1600" height="835" alt="The hive editor: a trail of blue preview cells next to the existing hive" loading=lazy></div></div>
+</section>
+<section class="wrap part flip">
+  <div class="words"><h2>Keeping the hive in one piece</h2><p>No deletion may split the hive, or split off part of one player's rooms. Before the server accepts one, it starts from a neighbor of that cell and searches outwards. If it reaches all the other neighbors, the cell can go.</p><p>The search counts edits that nobody has confirmed yet, and it stops as soon as it has found every neighbor, so most checks end after a few cells.</p><p>Try it: click a light cell to remove it, or a darker one to build.</p></div>
+  <div class="stack"><div class="demo"><svg id="hive" viewBox="-230 -182 460 364" role="group" aria-label="A small hive you can edit. Use the arrow keys to move between cells."></svg><output id="hive-says">14 cells, all connected. Try removing one in the middle.</output></div><pre><code><span class="l" style="--i:4ch"><span class="k">private</span> <span class="k">bool</span> IsConnectedWithout(Vector3Int cellToRemove, HashSet&lt;Vector3Int&gt; domain)</span><span class="l" style="--i:4ch">{</span><span class="l" style="--i:8ch">    <span class="k">var</span> targets = HexGrid.GetNeighbours(cellToRemove)</span><span class="l" style="--i:12ch">        .Where(domain.Contains)</span><span class="l" style="--i:12ch">        .ToList();</span><span class="l" style="--i:4ch"></span><span class="l" style="--i:8ch">    <span class="k">if</span> (targets.Count &lt;= <span class="s">1</span>) <span class="k">return</span> <span class="k">true</span>;</span><span class="l" style="--i:4ch"></span><span class="l" style="--i:8ch">    <span class="k">var</span> remaining = <span class="k">new</span> HashSet&lt;Vector3Int&gt;(targets);</span><span class="l" style="--i:8ch">    <span class="k">var</span> visited = <span class="k">new</span> HashSet&lt;Vector3Int&gt; { targets[<span class="s">0</span>] };</span><span class="l" style="--i:8ch">    <span class="k">var</span> queue = <span class="k">new</span> Queue&lt;Vector3Int&gt;();</span><span class="l" style="--i:8ch">    queue.Enqueue(targets[<span class="s">0</span>]);</span><span class="l" style="--i:8ch">    remaining.Remove(targets[<span class="s">0</span>]);</span><span class="l" style="--i:4ch"></span><span class="l" style="--i:8ch">    <span class="k">while</span> (queue.Count &gt; <span class="s">0</span>)</span><span class="l" style="--i:8ch">    {</span><span class="l" style="--i:12ch">        <span class="k">var</span> cur = queue.Dequeue();</span><span class="l" style="--i:12ch">        <span class="k">foreach</span> (<span class="k">var</span> n <span class="k">in</span> HexGrid.GetNeighbours(cur))</span><span class="l" style="--i:12ch">        {</span><span class="l" style="--i:16ch">            <span class="k">if</span> (n == cellToRemove) <span class="k">continue</span>;</span><span class="l" style="--i:16ch">            <span class="k">if</span> (!domain.Contains(n)) <span class="k">continue</span>;</span><span class="l" style="--i:16ch">            remaining.Remove(n);</span><span class="l" style="--i:16ch">            <span class="k">if</span> (remaining.Count == <span class="s">0</span>) <span class="k">return</span> <span class="k">true</span>;</span><span class="l" style="--i:16ch">            <span class="k">if</span> (visited.Add(n)) queue.Enqueue(n);</span><span class="l" style="--i:12ch">        }</span><span class="l" style="--i:8ch">    }</span><span class="l" style="--i:4ch"></span><span class="l" style="--i:8ch">    <span class="k">return</span> <span class="k">false</span>;</span><span class="l" style="--i:4ch">}</span></code></pre></div>
+</section>
+<section class="wrap part">
+  <div class="words"><h2>Merging colonies</h2><p>When a friend joins, their hive is attached to yours along the longest wall the two share. From then on there is one colony: bees work in each other's rooms and resources are shared.</p><p>I programmed the merge and what keeps it running afterwards, so bee movement, species, stats and storage match on every machine, also for players who join later.</p></div>
+  <div class="stack"><div class="frame"><img src="img/hivemind-merged-hive.webp" width="1600" height="758" alt="Four colonies merged into one hive, each with its own color" loading=lazy></div></div>
+</section>
+<section class="wrap part flip">
+  <div class="words"><h2>Sessions and saves</h2><p>Players connect through Unity Relay, so nobody has to open a port. The host sees who wants to join and accepts or rejects them, and when somebody leaves the game cleans up what they owned.</p><p>Hives are saved as JSON, with a list of the hives on that computer, autosave, and screens to create, load and delete them.</p></div>
+  <div class="stack"><div class="frame"><img src="img/hivemind-hive.webp" width="1600" height="835" alt="Bees from different colonies in the same room" loading=lazy></div></div>
+</section>
+<section class="wrap all"><h2>Everything I worked on</h2><ul><li>Hive editor: building, deleting, painting, previews and confirmation</li><li>Hive merging and multiplayer sync</li><li>Lobby, host approval and online sessions</li><li>Saving, loading and autosave</li><li>Shared resources over the network</li><li>Furniture and workbenches: placement, edit mode, bonuses</li><li>Nursery registry and components</li><li>Bee and queen network fixes: movement, species, stats, snapshots</li><li>Main menu and loading flow</li><li>Input System and camera</li><li>UI fixes for bee stats, larva genetics and editing</li></ul></section>
+<section class="wrap credits"><p>Made with Marco Caramazza (systems design and lead art) and Eduard Ionut Zugravu. Pixel art by Suraiya Langroodi Warren, bee concepts by Elena Miles.</p></section>
+<a class="next t-iothieves" href="iothieves.html"><span class="wrap"><span>Next project<strong>IoThieves</strong></span><svg class="sign" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M50.0 12.0L90.0 84.0L10.0 84.0L50.0 12.0"/></svg></span></a>
+</main>
+<footer class="contact"><div class="wrap"><span>Daniel Bonardi, Milan</span><a href="mailto:daniel.bonardi@mail.polimi.it">daniel.bonardi@mail.polimi.it</a><a href="https://github.com/SteveOrDan">GitHub</a><a href="https://www.linkedin.com/in/daniel-bonardi-dev/">LinkedIn</a></div></footer>
+</body>
+</html>

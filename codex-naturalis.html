@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" class="t-codex">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codex Naturalis, a project by Daniel Bonardi</title>
+<meta name="description" content="Codex Naturalis, an online version of the board game in Java. Daniel Bonardi wrote about two thirds of the code.">
+<meta property="og:title" content="Codex Naturalis, a project by Daniel Bonardi">
+<meta property="og:description" content="Codex Naturalis, an online version of the board game in Java. Daniel Bonardi wrote about two thirds of the code.">
+<meta property="og:image" content="https://steveordan.github.io/img/share-codex-table.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/gabarito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="cards.js"></script>
+</head>
+<body>
+<a class="skip" href="#top">Skip to the content</a>
+<header class="wrap nav">
+  <a class="home" href="index.html">Daniel Bonardi</a>
+  <div><nav aria-label="Main" style="display:contents"><a href="index.html#projects">All projects</a><a href="index.html#about">About</a></nav><a href="Daniel_Bonardi_CV.pdf">CV</a><a href="https://github.com/SteveOrDan">GitHub</a></div>
+</header>
+<main id="top">
+<div class="wrap intro">
+  <div><h1>Codex Naturalis</h1><p class="lead">A digital version of the board game by Cranio Creations. Two to four people play online, each with the interface they prefer: a window with the cards, or a terminal.</p><div class="buttons"><a class="button main" href="https://github.com/SteveOrDan/is24-am17">See the source</a></div></div>
+  <dl class="facts"><div><dt>My role</dt><dd>Main contributor, with about two thirds of the final code</dd></div><div><dt>Team</dt><dd>4 people</dd></div><div><dt>When</dt><dd>2024, Software Engineering course, Politecnico di Milano</dd></div><div><dt>Made with</dt><dd>Java, JavaFX, TCP sockets, RMI</dd></div></dl>
+</div>
+<div class="wrap"><div class="cover" style="view-transition-name:shot-codex"><img src="img/codex-table.webp" width="1440" height="900" alt="A match in the terminal: resource cards, gold cards and the player's hand drawn with colored characters"></div></div>
+<section class="wrap part">
+  <div class="words"><h2>A card game drawn with text</h2><p>In the terminal version every card is drawn with characters. Colors show the kingdom, double lines mark gold cards, and the corners show which resources you gain or cover.</p><p>The board grows in every direction, and each free spot has a number, so placing a card takes one short command.</p><p>Try it with a few sample cards. A new card covers the corners it touches, and you lose the symbols underneath. Some cards miss a corner, and nothing can go there.</p><p>A flipped card has four free corners and one symbol in the middle.</p></div>
+  <div class="stack"><div class="demo" id="cards"><div class="view"><svg class="table" role="group" aria-label="The table"></svg></div><ul class="sum" aria-label="Your resources"></ul><div class="hand" role="group" aria-label="Your hand"></div><div class="bar"><button class="button turn" type="button">Flip the card</button><button class="button again" type="button">Start again</button></div><output>Choose a card, then a numbered spot</output></div></div>
+</section>
+<section class="wrap part flip">
+  <div class="words"><h2>Two interfaces, one game</h2><p>The rules live in one place and know nothing about the screen (Model-View-Controller). The server sends the same messages to everybody, and each player's interface decides how to show them.</p><p>I wrote most of both interfaces, the match controller, and the card and player models.</p><p><a href="https://github.com/SteveOrDan/is24-am17/tree/main/src/main/java/com/example/pf_soft_ing/mvc">Browse the MVC code</a></p></div>
+  <div class="stack"><pre><code><span class="l" style="--i:4ch"><span class="c">// What the server can ask any interface to show. TUIView and GUIView both implement it</span></span><span class="l" style="--i:4ch"><span class="k">public</span> <span class="k">interface</span> View {</span><span class="l" style="--i:8ch">    <span class="k">void</span> showMatches(Map&lt;Integer, List&lt;String&gt;&gt; matches);</span><span class="l" style="--i:8ch">    <span class="k">void</span> createMatch(<span class="k">int</span> matchID, String hostNickname);</span><span class="l" style="--i:8ch">    <span class="k">void</span> selectMatch(<span class="k">int</span> matchID, List&lt;String&gt; nicknames);</span><span class="l" style="--i:8ch">    <span class="k">void</span> chooseNickname(String nickname);</span><span class="l" style="--i:8ch">    <span class="c">// ... and so on, up to the end of the match</span></span><span class="l" style="--i:4ch">}</span></code></pre></div>
+</section>
+<section class="wrap part">
+  <div class="words"><h2>Playing online</h2><p>The server runs several matches at the same time and accepts both plain sockets and RMI, so two players in the same match can use different connections.</p><p>If somebody loses the connection the match goes on, and they can come back with the match number and their nickname. There is also a chat. I worked on this part together with the team.</p></div>
+  <div class="stack"><div class="frame"><img src="img/codex-lobby.webp" width="1280" height="860" alt="Joining a match from the terminal: the list of open matches and the commands" loading=lazy></div></div>
+</section>
+<section class="wrap credits"><p>Made with Abdallah Alkhetiar, Caterina Cardenas and Simone Ceccherini. Codex Naturalis is property of Cranio Creations.</p></section>
+<a class="next t-hivemind" href="hivemind.html"><span class="wrap"><span>Next project<strong>Hivemind</strong></span><svg class="sign" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M92.0 50.0L71.0 86.4L29.0 86.4L8.0 50.0L29.0 13.6L71.0 13.6L92.0 50.0"/></svg></span></a>
+</main>
+<footer class="contact"><div class="wrap"><span>Daniel Bonardi, Milan</span><a href="mailto:daniel.bonardi@mail.polimi.it">daniel.bonardi@mail.polimi.it</a><a href="https://github.com/SteveOrDan">GitHub</a><a href="https://www.linkedin.com/in/daniel-bonardi-dev/">LinkedIn</a></div></footer>
+</body>
+</html>
