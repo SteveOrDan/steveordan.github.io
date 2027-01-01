@@ -13,6 +13,7 @@
 <link rel="preload" href="fonts/gabarito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script defer src="cards.js"></script>
+<script src="code.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#top">Skip to the content</a>
@@ -32,7 +33,7 @@
 </section>
 <section class="wrap part flip">
   <div class="words"><h2>Two interfaces, one game</h2><p>The rules live in one place and know nothing about the screen (Model-View-Controller). The server sends the same messages to everybody, and each player's interface decides how to show them.</p><p>I wrote most of both interfaces, the match controller, and the card and player models.</p><p><a href="https://github.com/SteveOrDan/is24-am17/tree/main/src/main/java/com/example/pf_soft_ing/mvc">Browse the MVC code</a></p></div>
-  <div class="stack"><pre><code><span class="l" style="--i:4ch"><span class="c">// What the server can ask any interface to show. TUIView and GUIView both implement it</span></span><span class="l" style="--i:4ch"><span class="k">public</span> <span class="k">interface</span> View {</span><span class="l" style="--i:8ch">    <span class="k">void</span> showMatches(Map&lt;Integer, List&lt;String&gt;&gt; matches);</span><span class="l" style="--i:8ch">    <span class="k">void</span> createMatch(<span class="k">int</span> matchID, String hostNickname);</span><span class="l" style="--i:8ch">    <span class="k">void</span> selectMatch(<span class="k">int</span> matchID, List&lt;String&gt; nicknames);</span><span class="l" style="--i:8ch">    <span class="k">void</span> chooseNickname(String nickname);</span><span class="l" style="--i:8ch">    <span class="c">// ... and so on, up to the end of the match</span></span><span class="l" style="--i:4ch">}</span></code></pre></div>
+  <div class="stack"><pre><a href="https://github.com/SteveOrDan/steveordan.github.io/blob/main/code/View-excerpt.java">View-excerpt.java</a></pre></div>
 </section>
 <section class="wrap part">
   <div class="words"><h2>Playing online</h2><p>The server runs several matches at the same time and accepts both plain sockets and RMI, so two players in the same match can use different connections.</p><p>If somebody loses the connection the match goes on, and they can come back with the match number and their nickname. There is also a chat. I worked on this part together with the team.</p></div>
