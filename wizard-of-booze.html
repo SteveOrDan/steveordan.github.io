@@ -34,7 +34,7 @@
 </section>
 <section class="wrap part flip">
   <div class="words"><h2>Comparing two drawings</h2><p>First I remove what doesn't matter. Every stroke gets the same number of evenly spaced points, and the drawing is moved to the center and scaled to a fixed size.</p><p>Then I look for the rotation that brings the points of the drawing closest to those of the spell. This is Procrustes analysis, and it has an exact solution, so there is no need to try one angle after another.</p></div>
-  <div class="stack"><div class="frame"><img src="img/wizard-glyphs.svg" width="1600" height="900" alt="Three hand-drawn spells in white, with the matched shapes on top in yellow" loading=lazy></div><pre data-from="// j = drawn stroke"><a href="https://github.com/SteveOrDan/Wizard-of-Booze/blob/main/Assets/Scripts/GlyphRecognition/GlyphRecognizer.cs">GlyphRecognizer.cs</a></pre></div>
+  <div class="stack"><div class="frame"><img src="img/wizard-glyphs.svg" width="1600" height="900" alt="Three hand-drawn spells in white, with the matched shapes on top in yellow" loading=lazy></div><pre data-from="= drawn stroke to pair next"><a href="https://github.com/SteveOrDan/Wizard-of-Booze/blob/main/Assets/Scripts/GlyphRecognition/GlyphRecognizer.cs">GlyphRecognizer.cs</a></pre></div>
 </section>
 <section class="wrap part">
   <div class="words"><h2>Not trying every combination</h2><p>Players draw strokes in any order and direction, and a circle can start anywhere. With a few closed strokes, the number of ways to pair the points explodes.</p><p>Each way of pairing two strokes boils down to one point on a plane, and the final score depends only on the sum of those points. The best sum always lies on the convex hull, so I keep the corners and throw the rest away.</p></div>
